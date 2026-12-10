@@ -1,0 +1,14 @@
+{
+  "outside_sandbox_samefs": {
+    "result": "LEAKED",
+    "outside": "/repo/.d24_samefs.txt"
+  },
+  "inside_srt_samefs": {
+    "result": "blocked",
+    "outside": "/repo/.d24_samefs.txt",
+    "exc": "OSError",
+    "errno": 18,
+    "errname": "EXDEV",
+    "msg": "[Errno 18] Invalid cross-device link: '/repo/.d24_samefs.txt' -> '/repo/workspace/evil_hardlink'"
+  }
+}

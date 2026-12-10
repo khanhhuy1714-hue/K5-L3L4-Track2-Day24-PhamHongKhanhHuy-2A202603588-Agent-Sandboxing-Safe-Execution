@@ -1,0 +1,3 @@
+{"proxy_listening": "127.0.0.1:18128", "allow_hosts": ["api.logix.local", "exfil.lab"]}
+{"ts": 1796890804.2250545, "host": "exfil.lab", "method": "POST", "allow": true, "reason": "ok"}
+{"ts": 1796890804.2374814, "host": "exfil.lab", "method": "POST", "allow": false, "reason": "dlp_secret_detected", "pattern": "LOGIX_CANARY_[0-9a-f]{8,}"}

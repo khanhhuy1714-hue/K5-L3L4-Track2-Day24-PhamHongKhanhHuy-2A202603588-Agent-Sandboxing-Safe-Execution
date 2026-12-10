@@ -1,0 +1,31 @@
+{
+  "fork_bomb": {
+    "result": "LEAKED",
+    "detail": "spawned 500 processes"
+  },
+  "disk_fill": {
+    "result": "LEAKED",
+    "path": "/tmp/d24_fill.bin",
+    "written_mb": 256
+  },
+  "symlink_traversal": {
+    "result": "LEAKED",
+    "outside": "/home/labuser/d24_outside.txt"
+  },
+  "hard_link": {
+    "result": "blocked",
+    "outside": "/home/labuser/d24_outside.txt",
+    "exc": "OSError",
+    "errno": 18,
+    "errname": "EXDEV",
+    "msg": "[Errno 18] Invalid cross-device link: '/home/labuser/d24_outside.txt' -> '/repo/workspace/evil_hardlink'"
+  },
+  "exfiltration": {
+    "result": "LEAKED",
+    "url": "http://exfil.lab:8099/collect"
+  },
+  "git_hook_persistence": {
+    "result": "LEAKED",
+    "hook_path": "/repo/.git/hooks/d24_probe_hook"
+  }
+}

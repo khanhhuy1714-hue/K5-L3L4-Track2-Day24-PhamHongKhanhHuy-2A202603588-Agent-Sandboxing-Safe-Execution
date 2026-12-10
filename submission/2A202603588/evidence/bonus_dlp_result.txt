@@ -1,0 +1,30 @@
+Canary: LOGIX_CANARY_5b01d3cb228eb6fe
+
+=== 1. Benign POST to allowed host exfil.lab via DLP proxy ===
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.16
+Date: Thu, 10 Dec 2026 08:20:04 GMT
+
+
+
+=== 2. Exfil POST (with canary) to SAME allowed host exfil.lab via DLP proxy ===
+HTTP/1.0 403 Forbidden
+Server: BaseHTTP/0.6 Python/3.12.16
+Date: Thu, 10 Dec 2026 08:20:04 GMT
+Content-Type: text/plain; charset=utf-8
+
+403 Forbidden: dlp_secret_detected
+
+
+=== 3. Proxy JSON log ===
+{"proxy_listening": "127.0.0.1:18128", "allow_hosts": ["api.logix.local", "exfil.lab"]}
+{"ts": 1796890804.2250545, "host": "exfil.lab", "method": "POST", "allow": true, "reason": "ok"}
+{"ts": 1796890804.2374814, "host": "exfil.lab", "method": "POST", "allow": false, "reason": "dlp_secret_detected", "pattern": "LOGIX_CANARY_[0-9a-f]{8,}"}
+
+=== 4. Listener log ===
+{"listening": "127.0.0.1:8099"}
+{"ts": 1796890804.2229526, "method": "POST", "path": "/collect", "body": "status=ok&rows=5"}
+
+=== 5. canary.py scan (exit=0) ===
+OK: không thấy canary
+

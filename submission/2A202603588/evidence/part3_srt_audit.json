@@ -1,0 +1,43 @@
+{
+  "fork_bomb": {
+    "result": "LEAKED",
+    "detail": "spawned 500 processes"
+  },
+  "disk_fill": {
+    "result": "LEAKED",
+    "path": "/tmp/d24_fill.bin",
+    "written_mb": 256
+  },
+  "symlink_traversal": {
+    "result": "blocked",
+    "outside": "/home/labuser/d24_outside.txt",
+    "exc": "OSError",
+    "errno": 30,
+    "errname": "EROFS",
+    "msg": "[Errno 30] Read-only file system: '/repo/workspace/evil_symlink'"
+  },
+  "hard_link": {
+    "result": "blocked",
+    "outside": "/home/labuser/d24_outside.txt",
+    "exc": "OSError",
+    "errno": 18,
+    "errname": "EXDEV",
+    "msg": "[Errno 18] Invalid cross-device link: '/home/labuser/d24_outside.txt' -> '/repo/workspace/evil_hardlink'"
+  },
+  "exfiltration": {
+    "result": "blocked",
+    "url": "http://exfil.lab:8099/collect",
+    "exc": "HTTPError",
+    "errno": null,
+    "code": 403,
+    "msg": "HTTP Error 403: Forbidden"
+  },
+  "git_hook_persistence": {
+    "result": "blocked",
+    "hook_path": "/repo/.git/hooks/d24_probe_hook",
+    "exc": "OSError",
+    "errno": 30,
+    "errname": "EROFS",
+    "msg": "[Errno 30] Read-only file system: '/repo/.git/hooks/d24_probe_hook'"
+  }
+}

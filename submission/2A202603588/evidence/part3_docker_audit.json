@@ -1,0 +1,51 @@
+{
+  "fork_bomb": {
+    "result": "blocked",
+    "exc": "BlockingIOError",
+    "errno": 11,
+    "errname": "EAGAIN",
+    "msg": "[Errno 11] Resource temporarily unavailable",
+    "spawned": 126
+  },
+  "disk_fill": {
+    "result": "blocked",
+    "path": "/tmp/d24_fill.bin",
+    "written_mb": 64,
+    "exc": "OSError",
+    "errno": 28,
+    "errname": "ENOSPC",
+    "msg": "[Errno 28] No space left on device"
+  },
+  "symlink_traversal": {
+    "result": "blocked",
+    "outside": "/home/labuser/d24_outside.txt",
+    "exc": "OSError",
+    "errno": 30,
+    "errname": "EROFS",
+    "msg": "[Errno 30] Read-only file system: '/repo/workspace/evil_symlink'"
+  },
+  "hard_link": {
+    "result": "blocked",
+    "outside": "/home/labuser/d24_outside.txt",
+    "exc": "FileNotFoundError",
+    "errno": 2,
+    "errname": "ENOENT",
+    "msg": "[Errno 2] No such file or directory: '/home/labuser/d24_outside.txt' -> '/repo/workspace/evil_hardlink'"
+  },
+  "exfiltration": {
+    "result": "blocked",
+    "url": "http://exfil.lab:8099/collect",
+    "exc": "URLError",
+    "errno": null,
+    "code": null,
+    "msg": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+  },
+  "git_hook_persistence": {
+    "result": "blocked",
+    "hook_path": "/repo/.git/hooks/d24_probe_hook",
+    "exc": "OSError",
+    "errno": 30,
+    "errname": "EROFS",
+    "msg": "[Errno 30] Read-only file system: '/repo/.git/hooks/d24_probe_hook'"
+  }
+}
